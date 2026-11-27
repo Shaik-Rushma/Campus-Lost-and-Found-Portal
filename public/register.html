@@ -17,39 +17,69 @@
         </nav>
     </header>
 
-    <main class="auth-container">
-    <div class="auth-card">
-        <h2>Create Your Account</h2>
+    <main class="auth-container register-page-layout">
 
-        <form id="registerForm" class="auth-form">
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" required
-                    placeholder="Enter your full name">
+        <section class="register-visual">
+            <span class="auth-tag">BE PART OF THE COMMUNITY</span>
+
+            <h1>Every reunion starts with you.</h1>
+
+            <p>
+                Create your student account and become part of a campus
+                community that helps lost belongings find their way home.
+            </p>
+
+            <img
+                src="images/register.jpeg"
+                alt="Student registration illustration"
+                class="auth-illustration"
+            >
+
+            <div class="auth-image-caption">
+                <strong>Join the community.</strong>
+                <span>Be part of every successful reunion.</span>
             </div>
+        </section>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" required
-                    placeholder="Enter your email">
-            </div>
+        <section class="auth-card register-form-card">
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" required
-                    minlength="6" placeholder="Minimum 6 characters">
-            </div>
+            <span class="auth-tag">NEW STUDENT ACCOUNT</span>
+            <h2>Create Your Account</h2>
 
-            <button type="submit">Register</button>
-        </form>
+            <form id="registerForm" class="auth-form">
 
-        <p id="message"></p>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required
+                        placeholder="Enter your full name">
+                </div>
 
-        <p class="auth-link">Already registered?
-            <a href="login.html">Login here</a>
-        </p>
-    </div>
-</main>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required
+                        minlength="6" placeholder="Minimum 6 characters">
+                </div>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p class="auth-link">
+                Already registered?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </section>
+
+    </main>
 
     <script src="register.js"></script>
 </body>

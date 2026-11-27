@@ -13,38 +13,82 @@
         <h1>Admin Dashboard</h1>
         <nav>
             <a href="index.html">Home</a>
-           <button id="logoutBtn" onclick="logout()">Logout</button>
+            <button id="logoutBtn" onclick="logout()">Logout</button>
         </nav>
     </header>
 
-    <main class="container">
-        <h2>Dashboard Statistics</h2>
+    <main class="admin-page">
 
-<div class="stats-container">
-    <div class="item-card">
-        <h3>Total Users</h3>
-        <p id="totalUsers">Loading...</p>
-    </div>
+        <!-- Admin Welcome Banner -->
+        <section class="admin-welcome">
+            <div class="admin-intro">
+                <h2>Every successful reunion starts with a helping hand.</h2>
 
-    <div class="item-card">
-        <h3>Total Items</h3>
-        <p id="totalItems">Loading...</p>
-    </div>
+                <p>
+                    Manage reports, review claims and keep our campus
+                    lost and found community running smoothly.
+                </p>
+            </div>
 
-    <div class="item-card">
-        <h3>Pending Claims</h3>
-        <p id="pendingClaims">Loading...</p>
-    </div>
+            <div class="admin-visual">
+                <img src="images/admin.png"
+                     alt="Campus lost and found administration illustration"
+                     class="admin-illustration">
+            </div>
+        </section>
 
-    <div class="item-card">
-        <h3>Approved Claims</h3>
-        <p id="approvedClaims">Loading...</p>
-    </div>
-</div>
-        <h2>Manage Student Claims</h2>
-        <div id="claimsContainer">
-            Loading claims...
-        </div>
+        <!-- Statistics -->
+        <section class="admin-statistics">
+            <div class="admin-section-heading">
+                <span class="admin-tag">OVERVIEW</span>
+                <h2>Dashboard Statistics</h2>
+                <p>A quick overview of campus activity.</p>
+            </div>
+
+            <div class="stats-container">
+
+                <div class="item-card admin-stat-card">
+                    <span class="stat-number">01</span>
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">Loading...</p>
+                </div>
+
+                <div class="item-card admin-stat-card">
+                    <span class="stat-number">02</span>
+                    <h3>Total Items</h3>
+                    <p id="totalItems">Loading...</p>
+                </div>
+
+                <div class="item-card admin-stat-card">
+                    <span class="stat-number">03</span>
+                    <h3>Pending Claims</h3>
+                    <p id="pendingClaims">Loading...</p>
+                </div>
+
+                <div class="item-card admin-stat-card">
+                    <span class="stat-number">04</span>
+                    <h3>Approved Claims</h3>
+                    <p id="approvedClaims">Loading...</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Claims Management -->
+        <section class="admin-claims-section">
+
+            <div class="admin-section-heading">
+                <span class="admin-tag">REVIEW & APPROVAL</span>
+                <h2>Manage Student Claims</h2>
+                <p>Review student requests and help belongings find their owners.</p>
+            </div>
+
+            <div id="claimsContainer">
+                Loading claims...
+            </div>
+
+        </section>
+
     </main>
 
     <script src="admin.js"></script>

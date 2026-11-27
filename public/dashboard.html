@@ -18,16 +18,52 @@
         </nav>
     </header>
 
-    <main class="container">
-        <h2>My Reported Items</h2>
-        <h2>My Submitted Claims</h2>
+    <main class="container dashboard-page">
 
-<div id="myClaimsContainer">
-    Loading claims...
-</div>
-        <div id="myItems">
-            Loading your items...
-        </div>
+        <section class="dashboard-welcome">
+
+            <div class="dashboard-intro">
+                <span class="dashboard-tag">YOUR PERSONAL SPACE</span>
+                <h2>Your campus activity, all in one place.</h2>
+                <p>
+                    Keep track of the items you've reported and the claims
+                    you've submitted. Stay updated on every step.
+                </p>
+            </div>
+
+            <div class="dashboard-visual">
+                <img
+                    src="images/dashboard.png"
+                    alt="Dashboard illustration"
+                    class="dashboard-illustration"
+                >
+
+                <div class="dashboard-image-caption">
+                    <strong>Everything in one place.</strong>
+                    <span>Your reports, your claims, your campus activity.</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-section">
+                <h2>My Reported Items</h2>
+                <div id="myItems">
+                    Loading your items...
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>My Submitted Claims</h2>
+                <div id="myClaimsContainer">
+                    Loading claims...
+                </div>
+            </div>
+
+        </section>
+
     </main>
 
     <script src="dashboard.js"></script>
