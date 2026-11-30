@@ -1,13 +1,50 @@
-
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const Item = require("../models/Item");
 const { protect, adminOnly } = require("../middleware/auth");
 
 const router = express.Router();
+// Create uploads folder if it does not exist
+const uploadDir = path.join(__dirname, "../uploads");
 
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+// Configure image storage
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, uploadDir);
+    },
+    filename: (req, file, cb) => {
+        const uniqueName = Date.now() + "-" +
+            Math.round(Math.random() * 1E9) +
+            path.extname(file.originalname);
+
+        cb(null, uniqueName);
+    }
+});
+
+// Allow image files only
+const upload = multer({
+    storage: storage,
+    limits: { fileSize: 5 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (file.mimetype.startsWith("image/")) {
+            cb(null, true);
+        } else {
+            cb(new Error("Only image files are allowed."));
+        }
+    }
+});
 // Report a lost or found item
-router.post("/", protect, async (req, res) => {
+// Report a lost or found item
+router.post("/", protect, upload.single("image"), async (req, res) => {
     try {
+        console.log("Uploaded file:", req.file);
+console.log("Form data:", req.body);
         const {
             name,
             category,
@@ -15,8 +52,7 @@ router.post("/", protect, async (req, res) => {
             location,
             building,
             date,
-            type,
-            image
+            type
         } = req.body;
 
         const item = await Item.create({
@@ -27,7 +63,7 @@ router.post("/", protect, async (req, res) => {
             building,
             date,
             type,
-            image,
+            image: req.file ? `/uploads/${req.file.filename}` : "",
             reportedBy: req.user._id
         });
 
@@ -43,7 +79,6 @@ router.post("/", protect, async (req, res) => {
         });
     }
 });
-
 // Get all items with search and filters
 router.get("/", async (req, res) => {
     try {

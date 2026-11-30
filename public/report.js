@@ -13,25 +13,29 @@ reportForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const itemData = {
-        name: document.getElementById("name").value.trim(),
-        category: document.getElementById("category").value,
-        description: document.getElementById("description").value.trim(),
-        location: document.getElementById("location").value.trim(),
-        building: document.getElementById("building").value.trim(),
-        date: document.getElementById("date").value,
-        type: document.getElementById("type").value,
-        image: document.getElementById("image").value.trim()
-    };
+    const formData = new FormData();
+
+    formData.append("name", document.getElementById("name").value.trim());
+    formData.append("category", document.getElementById("category").value);
+    formData.append("description", document.getElementById("description").value.trim());
+    formData.append("location", document.getElementById("location").value.trim());
+    formData.append("building", document.getElementById("building").value.trim());
+    formData.append("date", document.getElementById("date").value);
+    formData.append("type", document.getElementById("type").value);
+
+    const imageFile = document.getElementById("image").files[0];
+
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
 
     try {
         const response = await fetch("/api/items", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify(itemData)
+            body: formData
         });
 
         const data = await response.json();

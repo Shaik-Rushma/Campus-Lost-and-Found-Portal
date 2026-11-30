@@ -78,10 +78,21 @@
                     <option value="lost">Lost</option>
                     <option value="found">Found</option>
                 </select>
+<p>Upload Item Image (Optional)</p>
 
-                <p>Image URL (Optional)</p>
-                <input type="url" id="image"
-                    placeholder="Paste image URL">
+<div class="image-upload">
+    <input
+        type="file"
+        id="image"
+        accept="image/*"
+    >
+
+    <label for="image" class="choose-file-btn">
+        <span>📸</span> Choose Your Image
+    </label>
+
+    <p class="upload-hint">Select a photo from your device</p>
+</div>
 
                 <button type="submit">Submit Report</button>
 

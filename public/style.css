@@ -442,10 +442,7 @@ header nav #logoutBtn {
 }
 
 
-/* ==========================================
-   GRAPHITE + ELECTRIC LIME THEME
-   SAI UNIVERSITY - CAMPUS LOST & FOUND
-========================================== */
+
 
 :root {
     --graphite: #202522;
@@ -612,9 +609,6 @@ header nav a.active {
     background: rgba(198, 243, 107, 0.1);
 }
 
-/* ==========================================
-   HOMEPAGE HERO
-========================================== */
 
 .modern-hero {
     min-height: 610px;
@@ -749,9 +743,7 @@ header nav a.active {
     background: var(--lime);
 }
 
-/* ==========================================
-   HOMEPAGE STUDENT ILLUSTRATION
-========================================== */
+
 
 .hero-illustration {
     min-height: 430px;
@@ -891,9 +883,7 @@ header nav a.active {
     left: 22%;
 }
 
-/* ==========================================
-   THREE STEP PROCESS
-========================================== */
+
 
 .process-section {
     display: flex;
@@ -951,9 +941,7 @@ header nav a.active {
     font-size: 23px;
 }
 
-/* ==========================================
-   RECENT ITEMS SECTION
-========================================== */
+
 
 .recent-section {
     width: 88%;
@@ -1006,7 +994,6 @@ header nav a.active {
     color: #6F9639;
 }
 
-/* SEARCH FILTERS */
 
 .modern-filters {
     display: flex;
@@ -2791,4 +2778,48 @@ button,
     font-size: 52px;
     line-height: 1.2;
     letter-spacing: 0.5px;
+}
+/* Cute Image Upload Button */
+
+.image-upload {
+    margin: 10px 0 20px;
+}
+
+.image-upload input[type="file"] {
+    display: none;
+}
+
+.choose-file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 2px solid #A8D94D;
+    border-radius: 30px;
+    background: #0f0e0ed7;
+    color: #f6f4f4;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.choose-file-btn:hover {
+    background: #1ec729;
+    border-color: #8EBB3C;
+    animation: cuteSwing 0.5s ease;
+}
+
+@keyframes cuteSwing {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+.upload-hint {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
 }
