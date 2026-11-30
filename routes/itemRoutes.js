@@ -1,31 +1,14 @@
+
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
 const express = require("express");
 const Item = require("../models/Item");
 const { protect, adminOnly } = require("../middleware/auth");
+const cloudinary = require("../config/cloudinary");
 
 const router = express.Router();
-// Create uploads folder if it does not exist
-const uploadDir = path.join(__dirname, "../uploads");
 
-if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-// Configure image storage
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, uploadDir);
-    },
-    filename: (req, file, cb) => {
-        const uniqueName = Date.now() + "-" +
-            Math.round(Math.random() * 1E9) +
-            path.extname(file.originalname);
-
-        cb(null, uniqueName);
-    }
-});
+// Store uploaded image temporarily in memory
+const storage = multer.memoryStorage();
 
 // Allow image files only
 const upload = multer({
@@ -39,12 +22,12 @@ const upload = multer({
         }
     }
 });
+
 // Report a lost or found item
 // Report a lost or found item
+
 router.post("/", protect, upload.single("image"), async (req, res) => {
     try {
-        console.log("Uploaded file:", req.file);
-console.log("Form data:", req.body);
         const {
             name,
             category,
@@ -55,6 +38,26 @@ console.log("Form data:", req.body);
             type
         } = req.body;
 
+        let imageUrl = "";
+
+        // Upload image to Cloudinary
+        if (req.file) {
+            const result = await new Promise((resolve, reject) => {
+                cloudinary.uploader.upload_stream(
+                    { folder: "campus-lost-and-found" },
+                    (error, result) => {
+                        if (error) {
+                            reject(error);
+                        } else {
+                            resolve(result);
+                        }
+                    }
+                ).end(req.file.buffer);
+            });
+
+            imageUrl = result.secure_url;
+        }
+
         const item = await Item.create({
             name,
             category,
@@ -63,7 +66,7 @@ console.log("Form data:", req.body);
             building,
             date,
             type,
-            image: req.file ? `/uploads/${req.file.filename}` : "",
+            image: imageUrl,
             reportedBy: req.user._id
         });
 
@@ -73,12 +76,15 @@ console.log("Form data:", req.body);
         });
 
     } catch (error) {
+        console.error("Image upload error:", error);
+
         res.status(400).json({
             message: "Failed to report item.",
             error: error.message
         });
     }
 });
+
 // Get all items with search and filters
 router.get("/", async (req, res) => {
     try {
