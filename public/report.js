@@ -1,6 +1,86 @@
 
 const reportForm = document.getElementById("reportForm");
 
+// Image selection elements
+const imageInput = document.getElementById("image");
+const imageLabel = document.querySelector(".choose-file-btn");
+const uploadHint = document.querySelector(".upload-hint");
+const imageUpload = document.querySelector(".image-upload");
+
+let previewURL = null;
+
+// Show selected image details and preview
+imageInput.addEventListener("change", () => {
+    const imageFile = imageInput.files[0];
+
+    if (!imageFile) return;
+
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+    }
+
+    previewURL = URL.createObjectURL(imageFile);
+
+    // Hide original upload button and hint
+    imageLabel.style.display = "none";
+    uploadHint.style.display = "none";
+
+    // Remove previous preview
+    const oldPreview = document.getElementById("imagePreview");
+    if (oldPreview) {
+        oldPreview.remove();
+    }
+
+    // Create preview container
+    const preview = document.createElement("div");
+    preview.id = "imagePreview";
+
+    const image = document.createElement("img");
+    image.src = previewURL;
+    image.alt = "Selected item image";
+    image.style.width = "120px";
+    image.style.height = "100px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "10px";
+
+    const fileName = document.createElement("p");
+    fileName.textContent = imageFile.name;
+
+    const changeButton = document.createElement("button");
+    changeButton.type = "button";
+    changeButton.textContent = "Change Image";
+
+    changeButton.addEventListener("click", () => {
+        imageInput.click();
+    });
+
+    preview.appendChild(image);
+    preview.appendChild(fileName);
+    preview.appendChild(changeButton);
+
+    imageUpload.appendChild(preview);
+});
+
+// Reset image preview
+function resetImagePreview() {
+    const preview = document.getElementById("imagePreview");
+
+    if (preview) {
+        preview.remove();
+    }
+
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+    }
+
+    imageLabel.style.display = "";
+    uploadHint.style.display = "";
+}
+
+reportForm.addEventListener("reset", resetImagePreview);
+
+// Submit report
 reportForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -23,7 +103,7 @@ reportForm.addEventListener("submit", async (event) => {
     formData.append("date", document.getElementById("date").value);
     formData.append("type", document.getElementById("type").value);
 
-    const imageFile = document.getElementById("image").files[0];
+    const imageFile = imageInput.files[0];
 
     if (imageFile) {
         formData.append("image", imageFile);
